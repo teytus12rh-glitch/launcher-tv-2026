@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'br.com.correatv.launcher'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'br.com.correatv.launcher'
+        minSdk 21          // Android 5.0+ (a Philips usa 5.1)
+        targetSdk 28
+        versionCode 3
+        versionName '1.2'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // assinado com a chave de debug para poder instalar direto na TV
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    lint {
+        // o lint do release não deve impedir a geração do APK
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// Nenhuma dependência externa: só o framework do Android. Sem anúncios, sem rastreadores.
